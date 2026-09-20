@@ -22,7 +22,7 @@ export default function Packages() {
                 <h3>{p.audience}</h3>
                 <ul>
                   {p.features.map((f) => (
-                    <li key={f}>✓ {f}</li>
+                    <li key={f}> {f}</li>
                   ))}
                 </ul>
                 <Link className="btn primary" to="/contact">Enquire Now</Link>

@@ -172,9 +172,24 @@ export default function Home() {
             <p>Practical Training. Professional Skills. Career Growth.</p>
           </Reveal>
           <Reveal className="courseband" delay={0.1} as="div">
-            <b>ONLINE &amp; OFFLINE TRAINING AVAILABLE</b>
-            <strong>Tax • GST • Tally • Accounting • Excel</strong>
-            <Link className="btn gold" to="/registration">Register for a Course</Link>
+            <div className="courseband-panel">
+              <span className="courseband-icon">🎓</span>
+              <b>Online &amp; Offline Training</b>
+              <strong>Practical skills, taught by practicing professionals</strong>
+            </div>
+            <div className="courseband-body">
+              <div className="courseband-chips">
+                <span>Income Tax</span>
+                <span>GST</span>
+                <span>Tally</span>
+                <span>Accounting</span>
+                <span>Excel</span>
+              </div>
+              <div className="courseband-foot">
+                <span>Batches forming now — limited seats per batch.</span>
+                <Link className="btn gold" to="/registration">Register for a Course</Link>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
