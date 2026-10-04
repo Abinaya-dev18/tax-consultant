@@ -8,12 +8,8 @@ export default function Footer() {
     <footer>
       <div className="container foot">
         <div>
-          <div className="brand">
-            <span className="mark">DT</span>
-            <span>
-              <b>{site.name}</b>
-              <small>FINANCIAL CONSULTANCY PVT LTD</small>
-            </span>
+          <div className="brand foot-brand">
+            <img className="brand-logo" src="/logo.png" alt={site.fullName} />
           </div>
           <p>{site.tagline}</p>
         </div>
@@ -32,7 +28,14 @@ export default function Footer() {
           <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp: {site.whatsappDisplay}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <p>{site.addressInline}</p>
+          <div className="foot-branch">
+            <span>Corporate Office</span>
+            <p>{site.corporateAddressInline}</p>
+          </div>
+          <div className="foot-branch">
+            <span>Branch Office</span>
+            <p>{site.addressInline}</p>
+          </div>
         </div>
       </div>
       <div className="container copy">© {year} {site.fullName}. All rights reserved.</div>

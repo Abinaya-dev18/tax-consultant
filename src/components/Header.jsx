@@ -2,19 +2,26 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { site, navLinks } from '../data/site.js'
+import Icon from './Icon.jsx'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
 
   return (
+    <>
+    <div className="topbar">
+      <div className="container topbar-in">
+        <div className="topbar-links">
+          <a href={`tel:${site.phone}`}><Icon name="phone" size={14} /> {site.phoneDisplay}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={14} /> {site.email}</a>
+        </div>
+        <span className="topbar-tag">{site.tagline}</span>
+      </div>
+    </div>
     <header className="site-header">
       <div className="container navwrap">
         <NavLink className="brand" to="/" onClick={() => setOpen(false)}>
-          <span className="mark">DT</span>
-          <span>
-            <b>{site.name}</b>
-            <small>FINANCIAL CONSULTANCY PVT LTD</small>
-          </span>
+          <img className="brand-logo" src="/logo.png" alt={site.fullName} />
         </NavLink>
 
         <button
@@ -59,7 +66,16 @@ export default function Header() {
             </nav>
           )}
         </AnimatePresence>
+
+        <div className="header-deity">
+          <img
+            src="/assets/god.jpg"
+            alt=""
+            onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }}
+          />
+        </div>
       </div>
     </header>
+    </>
   )
 }

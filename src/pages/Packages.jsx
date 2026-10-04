@@ -16,13 +16,13 @@ export default function Packages() {
         <div className="container">
           <div className="grid four">
             {packages.map((p, i) => (
-              <Reveal key={p.badge} delay={i * 0.08} className="price" as="article">
+              <Reveal key={p.badge} delay={i * 0.08} className={`price tier-${p.badge.toLowerCase().replace('+', '')}`} as="article">
                 <span className="badge">{p.badge}</span>
                 <h2>{p.price}</h2>
                 <h3>{p.audience}</h3>
                 <ul>
                   {p.features.map((f) => (
-                    <li key={f}>✓ {f}</li>
+                    <li key={f}> {f}</li>
                   ))}
                 </ul>
                 <Link className="btn primary" to="/contact">Enquire Now</Link>

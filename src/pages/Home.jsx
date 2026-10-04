@@ -5,6 +5,7 @@ import AnimatedBackground from '../components/AnimatedBackground.jsx'
 import StatsStrip from '../components/StatsStrip.jsx'
 import ProcessSteps from '../components/ProcessSteps.jsx'
 import Marquee from '../components/Marquee.jsx'
+import Icon from '../components/Icon.jsx'
 import { site, whyChooseUs, services } from '../data/site.js'
 
 export default function Home() {
@@ -27,7 +28,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
             >
-              Professional Tax &amp; Financial Solutions for Business Growth
+              Professional Tax &amp; Financial Solutions for <span>Business Growth</span>
             </motion.h1>
             <motion.h3
               initial={{ opacity: 0, y: 18 }}
@@ -68,7 +69,29 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.2 }}
               whileHover={{ y: -6 }}
             >
-              <span>DT</span>
+              <div className="chart-panel" aria-hidden="true">
+                <svg viewBox="0 0 280 130" role="img">
+                  <defs>
+                    <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#F0CF85" />
+                      <stop offset="1" stopColor="#B8801F" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="url(#goldg)">
+                    <rect x="34" y="78" width="16" height="40" rx="3" />
+                    <rect x="62" y="64" width="16" height="54" rx="3" />
+                    <rect x="90" y="48" width="16" height="70" rx="3" />
+                    <rect x="118" y="36" width="16" height="82" rx="3" />
+                  </g>
+                  <path d="M12 112 C70 120 150 100 214 52" fill="none" stroke="url(#goldg)" strokeWidth="4" strokeLinecap="round" />
+                  <path d="M214 52 l-14 1 M214 52 l-3 14" stroke="#F0CF85" strokeWidth="4" strokeLinecap="round" />
+                  <g fill="rgba(255,255,255,0.16)">
+                    <rect x="170" y="86" width="16" height="32" rx="3" />
+                    <rect x="198" y="74" width="16" height="44" rx="3" />
+                    <rect x="226" y="60" width="16" height="58" rx="3" />
+                  </g>
+                </svg>
+              </div>
               <h2>Financial Clarity</h2>
               <p>Accurate records, timely compliance and practical financial support.</p>
             </motion.div>
@@ -108,7 +131,7 @@ export default function Home() {
           <div className="grid five">
             {whyChooseUs.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.08} as="article">
-                <i>{item.icon}</i>
+                <i><Icon name={item.icon} /></i>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </Reveal>
@@ -172,9 +195,21 @@ export default function Home() {
             <p>Practical Training. Professional Skills. Career Growth.</p>
           </Reveal>
           <Reveal className="courseband" delay={0.1} as="div">
-            <b>ONLINE &amp; OFFLINE TRAINING AVAILABLE</b>
-            <strong>Tax • GST • Tally • Accounting • Excel</strong>
-            <Link className="btn gold" to="/registration">Register for a Course</Link>
+            <div className="courseband-icon"><Icon name="cap" size={26} /></div>
+            <b>Online &amp; Offline Training</b>
+            <strong>Practical skills, taught by practicing professionals</strong>
+            <div className="courseband-chips">
+              <span>Income Tax</span>
+              <span>GST</span>
+              <span>Tally</span>
+              <span>Accounting</span>
+              <span>Excel</span>
+            </div>
+            <div className="courseband-divider" />
+            <div className="courseband-foot">
+              <span>Batches forming now — limited seats per batch.</span>
+              <Link className="btn gold" to="/registration">Register for a Course</Link>
+            </div>
           </Reveal>
         </div>
       </section>

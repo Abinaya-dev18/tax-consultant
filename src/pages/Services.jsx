@@ -17,7 +17,7 @@ export default function Services() {
           <div className="grid two">
             {services.map((s, i) => (
               <Reveal key={s.num} delay={(i % 4) * 0.06} as="article">
-                <i>{s.num}</i>
+                {/* <i>{s.num}</i> */}
                 <h2>{s.title}</h2>
                 <p>{s.text}</p>
                 <div className="btnrow">

@@ -4,7 +4,7 @@ import AnimatedBackground from './AnimatedBackground.jsx'
 export default function PageHero({ eyebrow, title, text }) {
   return (
     <section className="pagehero">
-      <AnimatedBackground variant="light" />
+      <AnimatedBackground variant="dark" />
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <motion.p
           className="eyebrow"

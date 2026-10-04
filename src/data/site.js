@@ -16,6 +16,16 @@ export const site = {
   ],
   addressInline:
     'No.29, Naval Hospital Road, 2nd Floor, Purasaiwalkkam, Vepery Periamate, Chennai – 600007',
+<<<<<<< HEAD
+=======
+  corporateAddress: [
+    'No. 1/34, Ground Floor,',
+    'V V Kovil Street, Choolai Bazaar Lane,',
+    'Choolai, Chennai – 600112',
+  ],
+  corporateAddressInline:
+    'No. 1/34, Ground Floor, V V Kovil Street, Choolai Bazaar Lane, Choolai, Chennai – 600112',
+>>>>>>> 446446b (logo changes and ui changes)
 }
 
 export const navLinks = [
@@ -64,6 +74,7 @@ export const processSteps = [
 ]
 
 export const whyChooseUs = [
+<<<<<<< HEAD
   { icon: '✦', title: 'Expert Advice', text: 'Professional guidance for tax, accounting and financial decisions.' },
   { icon: '◷', title: 'Timely Service', text: 'Accurate work and timely filing to help businesses stay compliant.' },
   { icon: '◉', title: 'Confidentiality', text: "Client financial information is handled with confidentiality and integrity." },
@@ -78,6 +89,29 @@ export const coreValues = [
   { title: 'Confidentiality & Integrity', text: 'Part of our commitment to dependable professional service.' },
   { title: 'Client Focused', text: 'Part of our commitment to dependable professional service.' },
   { title: 'Reliable Solutions', text: 'Part of our commitment to dependable professional service.' },
+=======
+  { icon: 'star', title: 'Expert Advice', text: 'Professional guidance for tax, accounting and financial decisions.' },
+  { icon: 'clock', title: 'Timely Service', text: 'Accurate work and timely filing to help businesses stay compliant.' },
+  { icon: 'lock', title: 'Confidentiality', text: "Client financial information is handled with confidentiality and integrity." },
+  { icon: 'users', title: 'Client Focused', text: "Solutions designed around each client's business requirements." },
+  { icon: 'check', title: 'Accurate Solutions', text: 'Careful accounting, tax and compliance support.' },
+]
+
+export const coreValues = [
+  { icon: 'check', title: 'Accuracy', text: 'Every figure is reviewed carefully before it goes into a return, a report or a filing.' },
+  { icon: 'clock', title: 'Timely Service', text: 'Deadlines are tracked well in advance, so filings go in on time and penalties are avoided.' },
+  { icon: 'star', title: 'Expert Advice', text: 'Guidance grounded in current rules and practical experience, explained in plain language.' },
+  { icon: 'lock', title: 'Confidentiality & Integrity', text: 'Your financial information stays private, and our advice stays honest.' },
+  { icon: 'users', title: 'Client Focus', text: 'We learn how your business really runs and shape the service around it.' },
+  { icon: 'award', title: 'Reliable Solutions', text: 'Dependable, repeatable processes that deliver the same quality month after month.' },
+]
+
+export const audiences = [
+  { icon: 'user', title: 'Individuals & Professionals', text: 'Income tax return filing and clear answers to everyday tax and personal finance questions.' },
+  { icon: 'zap', title: 'Startups & New Businesses', text: 'Company and GST registration, plus a clean bookkeeping setup from day one.' },
+  { icon: 'trend', title: 'Growing Businesses', text: 'Monthly bookkeeping, GST and TDS compliance, payroll and MIS reporting that scale with you.' },
+  { icon: 'building', title: 'Established Companies', text: 'ROC compliance, payroll and HR compliance and financial planning with a dedicated manager.' },
+>>>>>>> 446446b (logo changes and ui changes)
 ]
 
 export const services = [
