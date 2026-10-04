@@ -71,22 +71,6 @@ export const processSteps = [
 ]
 
 export const whyChooseUs = [
-<<<<<<< HEAD
-  { icon: '✦', title: 'Expert Advice', text: 'Professional guidance for tax, accounting and financial decisions.' },
-  { icon: '◷', title: 'Timely Service', text: 'Accurate work and timely filing to help businesses stay compliant.' },
-  { icon: '◉', title: 'Confidentiality', text: "Client financial information is handled with confidentiality and integrity." },
-  { icon: '◎', title: 'Client Focused', text: "Solutions designed around each client's business requirements." },
-  { icon: '✓', title: 'Accurate Solutions', text: 'Careful accounting, tax and compliance support.' },
-]
-
-export const coreValues = [
-  { title: 'Accuracy', text: 'Part of our commitment to dependable professional service.' },
-  { title: 'Timely Service', text: 'Part of our commitment to dependable professional service.' },
-  { title: 'Expert Advice', text: 'Part of our commitment to dependable professional service.' },
-  { title: 'Confidentiality & Integrity', text: 'Part of our commitment to dependable professional service.' },
-  { title: 'Client Focused', text: 'Part of our commitment to dependable professional service.' },
-  { title: 'Reliable Solutions', text: 'Part of our commitment to dependable professional service.' },
-=======
   { icon: 'star', title: 'Expert Advice', text: 'Professional guidance for tax, accounting and financial decisions.' },
   { icon: 'clock', title: 'Timely Service', text: 'Accurate work and timely filing to help businesses stay compliant.' },
   { icon: 'lock', title: 'Confidentiality', text: "Client financial information is handled with confidentiality and integrity." },
@@ -108,7 +92,6 @@ export const audiences = [
   { icon: 'zap', title: 'Startups & New Businesses', text: 'Company and GST registration, plus a clean bookkeeping setup from day one.' },
   { icon: 'trend', title: 'Growing Businesses', text: 'Monthly bookkeeping, GST and TDS compliance, payroll and MIS reporting that scale with you.' },
   { icon: 'building', title: 'Established Companies', text: 'ROC compliance, payroll and HR compliance and financial planning with a dedicated manager.' },
->>>>>>> 446446b (logo changes and ui changes)
 ]
 
 export const services = [
