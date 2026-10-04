@@ -16,8 +16,6 @@ export const site = {
   ],
   addressInline:
     'No.29, Naval Hospital Road, 2nd Floor, Purasaiwalkkam, Vepery Periamate, Chennai – 600007',
-<<<<<<< HEAD
-=======
   corporateAddress: [
     'No. 1/34, Ground Floor,',
     'V V Kovil Street, Choolai Bazaar Lane,',
@@ -25,7 +23,6 @@ export const site = {
   ],
   corporateAddressInline:
     'No. 1/34, Ground Floor, V V Kovil Street, Choolai Bazaar Lane, Choolai, Chennai – 600112',
->>>>>>> 446446b (logo changes and ui changes)
 }
 
 export const navLinks = [
