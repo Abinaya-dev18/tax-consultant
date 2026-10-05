@@ -21,7 +21,8 @@ export default function Header() {
     <header className="site-header">
       <div className="container navwrap">
         <NavLink className="brand" to="/" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src="/logo.png" alt={site.fullName} />
+          <img className="brand-symbol" src="/logo.png" alt="" />
+          <img className="brand-word" src="/logo-wordmark.png" alt={site.fullName} />
         </NavLink>
 
         <button
@@ -60,7 +61,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Chat on WhatsApp
+                  <Icon name="whatsapp" size={18} /> WhatsApp
                 </a>
               </div>
             </nav>

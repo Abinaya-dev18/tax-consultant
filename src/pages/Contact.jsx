@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Icon from '../components/Icon.jsx'
 import { site } from '../data/site.js'
 
 export default function Contact() {
@@ -48,7 +49,7 @@ export default function Contact() {
             </p>
             <div className="actions">
               <a className="btn gold" href={`tel:${site.phone}`}>Call Now</a>
-              <a className="btn wa" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
+              <a className="btn wa" href={`https://wa.me/${site.whatsapp}`}><Icon name="whatsapp" size={18} /> WhatsApp</a>
               <a className="btn outline" href={`mailto:${site.email}`}>Email</a>
             </div>
           </Reveal>

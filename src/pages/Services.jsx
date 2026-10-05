@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Icon from '../components/Icon.jsx'
 import { services, site } from '../data/site.js'
 
 export default function Services() {
@@ -28,7 +29,7 @@ export default function Services() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    WhatsApp
+                    <Icon name="whatsapp" size={18} /> WhatsApp
                   </a>
                 </div>
               </Reveal>

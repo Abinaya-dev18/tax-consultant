@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
+import Icon from '../components/Icon.jsx'
 import { packages, site } from '../data/site.js'
 
 export default function Packages() {
@@ -27,7 +28,7 @@ export default function Packages() {
                 </ul>
                 <Link className="btn primary" to="/contact">Enquire Now</Link>
                 <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                  WhatsApp Now →
+                  <Icon name="whatsapp" size={18} /> WhatsApp Now
                 </a>
               </Reveal>
             ))}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
@@ -6,9 +7,12 @@ import StatsStrip from '../components/StatsStrip.jsx'
 import ProcessSteps from '../components/ProcessSteps.jsx'
 import Marquee from '../components/Marquee.jsx'
 import Icon from '../components/Icon.jsx'
-import { site, whyChooseUs, services } from '../data/site.js'
+import { site, whyChooseUs, services, journeys, faqs } from '../data/site.js'
 
 export default function Home() {
+  const [tab, setTab] = useState(journeys[0].key)
+  const journey = journeys.find((j) => j.key === tab)
+
   return (
     <>
       <section className="hero">
@@ -54,11 +58,15 @@ export default function Home() {
             >
               <a className="btn gold" href={`tel:${site.phone}`}>Call Now</a>
               <a className="btn wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                Chat on WhatsApp
+                <Icon name="whatsapp" size={18} /> WhatsApp Us
               </a>
-              <Link className="btn outline" to="/services">Explore Our Services</Link>
-              <Link className="btn outline" to="/courses">View Courses</Link>
+              <Link className="btn outline" to="/services">Explore Services</Link>
             </motion.div>
+            <ul className="trust">
+              <li><Icon name="check" size={16} /> Free initial consultation</li>
+              <li><Icon name="check" size={16} /> Clear monthly packages</li>
+              <li><Icon name="check" size={16} /> Online &amp; offline training</li>
+            </ul>
           </div>
 
           <div className="visual">
@@ -143,6 +151,49 @@ export default function Home() {
       <section className="section soft">
         <div className="container">
           <Reveal className="heading" as="div">
+            <p className="eyebrow">WHERE TO START</p>
+            <h2>What does your situation need?</h2>
+            <p>Pick the one closest to yours to see what is usually involved, and in what order.</p>
+          </Reveal>
+          <div className="tabs" role="tablist">
+            {journeys.map((j) => (
+              <button
+                key={j.key}
+                role="tab"
+                aria-selected={tab === j.key}
+                className={tab === j.key ? 'tab on' : 'tab'}
+                onClick={() => setTab(j.key)}
+              >
+                {j.tab}
+              </button>
+            ))}
+          </div>
+          <div className="journey" key={journey.key}>
+            <p className="journey-intro">{journey.intro}</p>
+            <ol className="journey-steps">
+              {journey.steps.map((st, i) => (
+                <li key={st.title}>
+                  <span className="n">{i + 1}</span>
+                  <div>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="actions">
+              <Link className="btn primary" to="/contact">Talk to us about this</Link>
+              <a className="btn wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <Icon name="whatsapp" size={18} /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Reveal className="heading" as="div">
             <p className="eyebrow">HOW WE WORK</p>
             <h2>From first consultation to long-term financial growth</h2>
             <p>A simple, four-step journey we follow with every client.</p>
@@ -151,7 +202,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section soft">
         <div className="container">
           <Reveal className="heading" as="div">
             <p className="eyebrow">OUR SERVICES</p>
@@ -159,8 +210,8 @@ export default function Home() {
             <p>A snapshot of what we handle — explore the full list on our services page.</p>
           </Reveal>
           <div className="grid four">
-            {services.slice(0, 4).map((s, i) => (
-              <Reveal key={s.num} delay={i * 0.08} as="article">
+            {services.slice(0, 8).map((s, i) => (
+              <Reveal key={s.num} delay={(i % 4) * 0.08} as="article">
                 <i>{s.num}</i>
                 <h2>{s.title}</h2>
                 <p>{s.text}</p>
@@ -210,6 +261,39 @@ export default function Home() {
               <span>Batches forming now — limited seats per batch.</span>
               <Link className="btn gold" to="/registration">Register for a Course</Link>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container faq-wrap">
+          <Reveal className="heading" as="div">
+            <p className="eyebrow">FAQ</p>
+            <h2>Frequently asked questions</h2>
+          </Reveal>
+          <div className="faq">
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container cta-in">
+          <Reveal>
+            <h2>Ready to simplify your finances?</h2>
+            <p>Talk to our team for a free initial consultation.</p>
+          </Reveal>
+          <Reveal delay={0.1} className="actions">
+            <a className="btn gold" href={`tel:${site.phone}`}>Call Now</a>
+            <a className="btn wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" size={18} /> WhatsApp
+            </a>
+            <Link className="btn ghost" to="/contact">Send Enquiry</Link>
           </Reveal>
         </div>
       </section>

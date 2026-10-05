@@ -1004,18 +1004,112 @@ footer::before { background: radial-gradient(500px 240px at 90% 0%, rgba(201, 15
 
 /* Icons: outline style in gold on a navy tile (no filled glyphs / emoji) */
 .grid article i { color: var(--gold-light); }
-.icon { display: block; }
+.icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+/* Tile icons are centred blocks; icons next to text stay inline */
+.grid article i .icon, .courseband-icon .icon { display: block; }
 .courseband-icon { color: var(--gold-light); }
 .topbar .icon { display: inline-block; vertical-align: -2px; margin-right: 4px; }
 .grid.mv article:first-child i { background: var(--grad-gold); color: var(--navy-950); }
 
-/* Deity image — square in the header row, far right corner; image fills the box */
+/* ---- Logo: symbol + wordmark side by side ---- */
+.brand { gap: 12px; }
+.brand-symbol { height: 56px; width: auto; display: block; }
+.brand-word { height: 36px; width: auto; display: block; }
+.foot-brand { display: inline-flex; background: #fff; padding: 10px 16px; border-radius: var(--radius-md); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5); }
+.foot-brand .brand-symbol { height: 52px; }
+.foot-brand .brand-word { height: 34px; }
+@media (max-width: 1320px) { .nav-links a { padding: 8px 8px; font-size: 13.5px; } .brand-word { height: 32px; } .nav-actions .btn { padding: 10px 14px; } }
+@media (max-width: 1200px) { .brand-word { display: none; } .brand-symbol { height: 54px; } }
+@media (max-width: 900px) { .brand-word { display: block; height: 26px; } .brand-symbol { height: 42px; } }
+@media (max-width: 420px) { .brand-word { display: none; } }
+
+/* ---- Deity image: temple-arch frame in the header, far right ---- */
 .header-deity {
-  flex-shrink: 0; width: 64px; height: 64px; padding: 0; overflow: hidden;
-  background: #fff; border: 2px solid var(--gold); border-radius: 14px;
-  box-shadow: 0 8px 18px -10px rgba(10, 35, 82, 0.6);
+  flex-shrink: 0; width: 48px; height: 62px; padding: 0; overflow: hidden;
+  border: 2px solid var(--gold); border-radius: 999px 999px 12px 12px; background: #fff;
+  box-shadow: 0 0 0 4px rgba(201, 150, 47, 0.18), 0 10px 22px -10px rgba(10, 35, 82, 0.6);
+  animation: deity-glow 3.6s ease-in-out infinite;
 }
-.header-deity img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-@media (max-width: 900px) {
-  .header-deity { width: 46px; height: 46px; border-radius: 10px; border-width: 1.5px; }
+.header-deity img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+@keyframes deity-glow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(201, 150, 47, 0.16), 0 10px 22px -10px rgba(10, 35, 82, 0.6); }
+  50% { box-shadow: 0 0 0 7px rgba(201, 150, 47, 0.30), 0 10px 22px -10px rgba(10, 35, 82, 0.6); }
 }
+@media (prefers-reduced-motion: reduce) { .header-deity { animation: none; } }
+@media (max-width: 900px) { .header-deity { width: 42px; height: 54px; } }
+
+/* =========================================================
+   WHATSAPP ICON, FLOATING ACTIONS, HOME ENHANCEMENTS
+   ========================================================= */
+.btn .icon { margin-right: 8px; flex-shrink: 0; }
+.nav-actions .btn .icon { margin-right: 0; }
+.nav-actions .btn { gap: 8px; }
+.btn.wa, .wa { background: #25D366; color: #fff; box-shadow: 0 10px 22px -14px rgba(18, 140, 70, 0.7); }
+.btn.wa:hover, .wa:hover { background: #1EBE5B; }
+.btn.outline .icon { color: #25D366; }
+
+/* Floating Call + WhatsApp (icons, no "WA" text) */
+.floatstack { position: fixed; right: 22px; bottom: 22px; z-index: 50; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.floatstack .floatwa, .floatstack .floatcall {
+  position: static; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+}
+.floatstack .floatwa { background: #25D366; box-shadow: 0 16px 30px -12px rgba(18, 140, 70, 0.75); }
+.floatstack .floatcall { width: 50px; height: 50px; background: var(--grad-navy); color: var(--gold-light); box-shadow: 0 14px 26px -12px rgba(8, 31, 71, 0.8); border: 1px solid var(--gold); }
+@media (max-width: 560px) { .floatstack { right: 14px; bottom: 14px; } }
+
+/* Hero trust points */
+.trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 26px 0 0; font-size: 14px; font-weight: 600; color: var(--navy-900); }
+.trust li { display: inline-flex; align-items: center; gap: 6px; }
+.trust .icon { color: var(--gold-deep); }
+
+/* Situation tabs */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 28px; }
+.tab {
+  font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; padding: 11px 20px; border-radius: 999px;
+  background: #fff; color: var(--navy-900); border: 1px solid #DCE4F0; transition: all 0.2s var(--ease);
+}
+.tab:hover { border-color: var(--gold); }
+.tab.on { background: var(--grad-navy); color: #fff; border-color: var(--navy-900); box-shadow: 0 10px 20px -12px rgba(8, 31, 71, 0.7); }
+.journey { background: #fff; border: 1px solid #DCE4F0; border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 14px 34px -24px rgba(10, 35, 82, 0.4); animation: journey-in 0.35s var(--ease); }
+@keyframes journey-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.journey-intro { margin: 0 0 22px; font-size: 17px; color: var(--ink); max-width: 760px; }
+.journey-steps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
+.journey-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.journey-steps .n {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--grad-navy); color: var(--gold-light); font-weight: 700; font-size: 14px;
+}
+.journey-steps h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy-900); }
+.journey-steps p { margin: 0; font-size: 14.5px; }
+
+/* FAQ */
+.faq-wrap { max-width: 820px; }
+.faq { display: grid; gap: 12px; }
+.faq details { background: #fff; border: 1px solid #DCE4F0; border-radius: 14px; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.faq details[open] { border-color: var(--gold); box-shadow: 0 16px 30px -22px rgba(10, 35, 82, 0.45); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 56px 18px 22px; font-weight: 700; color: var(--navy-900); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 24px; line-height: 1; color: var(--gold-deep); }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { margin: 0; padding: 0 22px 20px; color: var(--ink); }
+
+/* Footer: 4 columns + disclaimer */
+.foot { grid-template-columns: 1.3fr 0.7fr 1fr 1.3fr; }
+.foot > div > a .icon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+.copy { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.copy .disclaimer { opacity: 0.8; }
+@media (max-width: 1000px) { .foot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .journey { padding: 22px; } .journey-steps { grid-template-columns: 1fr; } .foot { grid-template-columns: 1fr; } }
+
+/* Icon + text links: always one centred line (fixes WhatsApp icon sitting above its label) */
+.price > a:last-child:not(.btn),
+.foot > div > a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.price > a:last-child:not(.btn) { align-self: center; margin-top: 12px; }
+.price > a:last-child:not(.btn) .icon { margin: 0; color: #25D366; }
+.foot > div > a { display: flex; justify-content: flex-start; gap: 8px; }
+.foot > div > a .icon { margin: 0; }
+.topbar a { display: inline-flex; align-items: center; gap: 6px; }
+.topbar .icon { margin: 0; vertical-align: baseline; }
+.trust .icon { margin: 0; }

@@ -164,7 +164,7 @@ export default function About() {
           <Reveal delay={0.1} className="actions">
             <a className="btn gold" href={`tel:${site.phone}`}>Call Now</a>
             <a className="btn wa" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
-              WhatsApp
+              <Icon name="whatsapp" size={18} /> WhatsApp
             </a>
             <Link className="btn ghost" to="/contact">Contact Us</Link>
           </Reveal>

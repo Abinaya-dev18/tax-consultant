@@ -181,3 +181,47 @@ export const packages = [
     ],
   },
 ]
+
+export const journeys = [
+  {
+    key: 'start',
+    tab: 'New business',
+    intro: 'Launching a venture? We help you set up on solid footing so compliance never becomes a burden later.',
+    steps: [
+      { title: 'Company registration', text: 'We guide you through registration and the paperwork that comes with it.' },
+      { title: 'GST registration', text: 'Get registered so you can invoice customers and claim credit with confidence.' },
+      { title: 'Books and accounts', text: 'A clean accounting setup from your very first transaction.' },
+      { title: 'Compliance roadmap', text: 'A clear plan of the filings ahead, so nothing catches you by surprise.' },
+    ],
+  },
+  {
+    key: 'run',
+    tab: 'Existing business',
+    intro: 'Already trading? We take over the routine work so your filings stay current and your records stay clean.',
+    steps: [
+      { title: 'Bookkeeping and GST', text: 'Regular bookkeeping and return filing handled by our team.' },
+      { title: 'TDS and payroll', text: 'Deductions, deposits and salary processing managed on schedule.' },
+      { title: 'Yearly returns and ROC', text: 'Income tax and ROC compliance prepared and filed accurately.' },
+      { title: 'Advice as you grow', text: 'Financial planning and advisory support for your next stage.' },
+    ],
+  },
+  {
+    key: 'person',
+    tab: 'Individuals',
+    intro: 'Salaried, self-employed or a professional? We make tax season straightforward.',
+    steps: [
+      { title: 'Income tax return', text: 'Organised preparation and filing of your return.' },
+      { title: 'Record keeping', text: 'Simple bookkeeping if you earn from a business or profession.' },
+      { title: 'GST support', text: 'Help with registration when your professional income needs it.' },
+      { title: 'Financial planning', text: 'Practical guidance to plan your finances with confidence.' },
+    ],
+  },
+]
+
+export const faqs = [
+  { q: 'How do I get started?', a: 'Call us, message us on WhatsApp or send the contact form with a line or two about what you need. We start with a free initial consultation to understand your business and what is pending.' },
+  { q: 'Which services do you offer?', a: 'GST registration and returns, income tax return filing, company registration, accounting and bookkeeping, TDS and payroll, ROC compliance, financial consulting, and planning and advisory support.' },
+  { q: 'How do the monthly packages work?', a: 'Our Silver, Gold, Platinum and Pro+ packages bundle recurring work such as bookkeeping, GST filing and payroll for a fixed monthly fee, so you know the cost in advance. See the Packages page for what each includes.' },
+  { q: 'Do you provide training?', a: 'Yes. We run practical online and offline courses in tax, GST, Income Tax, Tally, financial accounting and advanced Excel. You can register on the Register page.' },
+  { q: 'Is my financial information kept confidential?', a: 'Yes. Client financial information is handled with confidentiality and integrity, and is used only for the work you have asked us to do.' },
+]
