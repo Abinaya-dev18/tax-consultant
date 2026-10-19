@@ -14,6 +14,10 @@ import Packages from './pages/Packages.jsx'
 import Careers from './pages/Careers.jsx'
 import Registration from './pages/Registration.jsx'
 import Contact from './pages/Contact.jsx'
+import ClientLogin from './pages/ClientLogin.jsx'
+import ClientRegister from './pages/ClientRegister.jsx'
+import StudentLogin from './pages/StudentLogin.jsx'
+import StudentRegister from './pages/StudentRegister.jsx'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -41,6 +45,10 @@ export default function App() {
             <Route path="/careers" element={<PageTransition><Careers /></PageTransition>} />
             <Route path="/registration" element={<PageTransition><Registration /></PageTransition>} />
             <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+            <Route path="/client/login" element={<PageTransition><ClientLogin /></PageTransition>} />
+            <Route path="/client/register" element={<PageTransition><ClientRegister /></PageTransition>} />
+            <Route path="/student/login" element={<PageTransition><StudentLogin /></PageTransition>} />
+            <Route path="/student/register" element={<PageTransition><StudentRegister /></PageTransition>} />
           </Routes>
         </AnimatePresence>
       </main>

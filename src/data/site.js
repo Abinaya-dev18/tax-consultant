@@ -225,3 +225,76 @@ export const faqs = [
   { q: 'Do you provide training?', a: 'Yes. We run practical online and offline courses in tax, GST, Income Tax, Tally, financial accounting and advanced Excel. You can register on the Register page.' },
   { q: 'Is my financial information kept confidential?', a: 'Yes. Client financial information is handled with confidentiality and integrity, and is used only for the work you have asked us to do.' },
 ]
+
+export const authLinks = [
+  { to: '/client/login', label: 'Client Login' },
+  { to: '/student/login', label: 'Student Login' },
+]
+
+export const entityTypes = [
+  'Individual', 'Proprietorship', 'Partnership', 'LLP',
+  'Private Limited', 'Public Limited', 'HUF', 'Others',
+]
+
+export const clientServiceOptions = [
+  'GST Registration & Return Filing',
+  'Income Tax Return Filing',
+  'Company / LLP Registration',
+  'Accounting & Bookkeeping',
+  'TDS & Payroll Services',
+  'Financial Consulting',
+  'Business Compliance Support',
+  'Project Reports & Loan Assistance',
+  'IE Code Registration',
+  'Bank Loans Services',
+  'Auditing Works',
+  'Trademark Registration',
+  'FSSAI Registration',
+  'Partnership Firm Registration',
+  'Public Trust / Private Trust Registration',
+  'Association Registration',
+]
+
+export const clientPortalServices = [
+  { icon: 'file', label: 'GST Registration & Return Filing' },
+  { icon: 'rupee', label: 'Income Tax Return Filing' },
+  { icon: 'building', label: 'Company / LLP Registration' },
+  { icon: 'book', label: 'Accounting & Bookkeeping' },
+  { icon: 'users', label: 'TDS & Payroll Services' },
+  { icon: 'trend', label: 'Financial Consulting' },
+  { icon: 'check', label: 'Business Compliance Support' },
+  { icon: 'folder', label: 'Project Reports & Loan Assistance' },
+  { icon: 'cap', label: 'Tax & Financial Certificate Courses' },
+  { icon: 'monitor', label: 'Tally Training & Data Entry Works' },
+]
+
+export const clientBenefits = [
+  { icon: 'file', label: 'View Invoices & Receipts' },
+  { icon: 'folder', label: 'Download Documents' },
+  { icon: 'calendar', label: 'Track Service Status' },
+  { icon: 'headset', label: 'Support Assistance' },
+]
+
+export const studentPortalCourses = [
+  { icon: 'file', label: 'GST Practitioner Course' },
+  { icon: 'rupee', label: 'Tax Practitioner Course' },
+  { icon: 'monitor', label: 'Tally ERP 9 & Tally Prime Course' },
+  { icon: 'clipboard', label: 'Income Tax Practitioner Course' },
+  { icon: 'book', label: 'Financial Accounting Course' },
+  { icon: 'award', label: 'Tax & Financial Certificate Courses' },
+]
+
+export const studentFeatures = [
+  'Live & Recorded Classes',
+  'Study Materials & Notes',
+  'Online Tests & Assessments',
+  'Certificate After Completion',
+  'Expert Faculty Support',
+]
+
+export const studentTiles = [
+  { icon: 'book', label: 'My Courses', sub: 'View Enrolled Courses' },
+  { icon: 'play', label: 'Classes', sub: 'Live & Recorded Sessions' },
+  { icon: 'clipboard', label: 'Assignments', sub: 'Submit & Track' },
+  { icon: 'award', label: 'Certificates', sub: 'Download Certificates' },
+]

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { site, navLinks } from '../data/site.js'
+import { site, navLinks, authLinks } from '../data/site.js'
 import Icon from './Icon.jsx'
 
 export default function Header() {
@@ -16,6 +16,13 @@ export default function Header() {
           <a href={`mailto:${site.email}`}><Icon name="mail" size={14} /> {site.email}</a>
         </div>
         <span className="topbar-tag">{site.tagline}</span>
+        <div className="topbar-auth">
+          {authLinks.map((l) => (
+            <NavLink key={l.to} to={l.to} className={({ isActive }) => (isActive ? 'active' : '')}>
+              <Icon name="user" size={14} /> {l.label}
+            </NavLink>
+          ))}
+        </div>
       </div>
     </div>
     <header className="site-header">
