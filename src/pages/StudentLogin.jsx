@@ -13,6 +13,7 @@ export default function StudentLogin() {
       chips={studentFeatures}
     >
       <LoginCard
+        role="student"
         title="Student Login"
         subtitle="Access Your Courses | Learn Online | Track Your Progress"
         idLabel="Student ID / Registered Email ID / Mobile Number"

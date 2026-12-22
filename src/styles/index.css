@@ -1291,3 +1291,154 @@ footer::before { background: radial-gradient(500px 240px at 90% 0%, rgba(201, 15
 .authheader h2 {
   margin: 0;
 }
+
+/* =========================================================
+   RESPONSIVE + ALIGNMENT POLISH
+   - one nav breakpoint (1100px) so tablets/small laptops never crowd
+   - finance-themed section backgrounds (public/assets/bg/*.svg)
+   - equal-height auth panels, no horizontal overflow, mobile button rows
+   ========================================================= */
+
+/* ---- Backgrounds (SVG art, layered over the existing navy/gold gradients) ---- */
+.hero {
+  background:
+    url('/assets/bg/finance-light.svg') right center / min(1200px, 100%) auto no-repeat,
+    radial-gradient(900px 500px at 100% 0%, rgba(201, 150, 47, 0.16), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(15, 45, 99, 0.10), transparent 60%),
+    linear-gradient(180deg, #F4F7FC 0%, #FFFFFF 100%);
+}
+.pagehero {
+  background:
+    url('/assets/bg/finance-dark.svg') right center / cover no-repeat,
+    linear-gradient(135deg, #0F2D63 0%, #081F47 55%, #061836 100%);
+}
+.dark {
+  background:
+    url('/assets/bg/finance-dark.svg') right center / cover no-repeat,
+    linear-gradient(135deg, #0F2D63, #061836);
+}
+.cta-band {
+  background:
+    url('/assets/bg/finance-dark.svg') right center / cover no-repeat,
+    linear-gradient(135deg, #0F2D63, #061836);
+}
+.authside {
+  background:
+    url('/assets/bg/finance-dark.svg') right bottom / auto 40% no-repeat,
+    linear-gradient(135deg, #0F2D63 0%, #081F47 55%, #061836 100%);
+}
+.authpage {
+  background:
+    url('/assets/bg/finance-light.svg') right center / cover no-repeat,
+    radial-gradient(800px 420px at 100% 0%, rgba(201, 150, 47, 0.14), transparent 60%),
+    linear-gradient(180deg, #F4F7FC 0%, #FFFFFF 100%);
+}
+
+/* ---- Typography scale: one fluid size for all hero headings ---- */
+.hero h1, .pagehero h1 { font-size: clamp(34px, 4.4vw, 60px); }
+.eyebrow { line-height: 1.4; }
+.eyebrow::before { flex-shrink: 0; }
+
+/* ---- Top bar: always a single line ---- */
+.topbar-links { flex-wrap: nowrap; min-width: 0; }
+.topbar-links a { white-space: nowrap; }
+@media (max-width: 1200px) { .topbar-tag { display: none; } }
+
+/* ---- Header / nav: collapse to the menu below 1100px ---- */
+@media (max-width: 1100px) {
+  .menu { display: block; margin-left: auto; }
+  .navwrap nav {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+    background: #fff; padding: 18px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); border: 1px solid var(--line);
+    flex-direction: column; align-items: stretch;
+  }
+  .navwrap nav.open { display: flex; }
+  .nav-links { flex-direction: column; align-items: stretch; width: 100%; gap: 2px; }
+  .nav-links a { padding: 12px 14px; font-size: 14.5px; }
+  .nav-actions { flex-direction: row; width: 100%; margin-top: 10px; gap: 10px; }
+  .nav-actions .btn { flex: 1; padding: 12px 14px; font-size: 14px; }
+  .brand-word { display: block; height: 30px; }
+}
+@media (max-width: 560px) { .brand-word { height: 22px; } .brand-symbol { height: 40px; } }
+@media (max-width: 340px) { .brand-word { display: none; } }
+.navwrap { gap: 20px; }
+.brand, .menu, .header-deity { flex-shrink: 0; }
+
+/* ---- Hero: no overlapping pills, balanced columns ---- */
+@media (max-width: 1100px) {
+  .p1, .p2 { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .visual { min-height: 0; margin-top: 8px; }
+  .visualbox { width: min(420px, 100%); }
+  .hero::after { display: none; }
+}
+@media (max-width: 1100px) {
+  .hero { background-position: center bottom, 100% 0, 0 100%, 0 0; background-size: min(900px, 130%) auto, auto, auto, auto; }
+}
+.hero-grid > * { min-width: 0; }
+.hero p, .pagehero p:last-child { max-width: 60ch; }
+
+/* ---- Card grids: no orphan cards ---- */
+@media (max-width: 1100px) {
+  .grid.five { grid-template-columns: repeat(6, 1fr); }
+  .grid.five > article { grid-column: span 2; }
+  .grid.five > article:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 700px) {
+  .grid.five { grid-template-columns: 1fr; }
+  .grid.five > article, .grid.five > article:nth-child(n+4) { grid-column: auto; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .grid.three, .grid.four { grid-template-columns: repeat(2, 1fr); }
+  .grid.three > article:last-child:nth-child(odd),
+  .grid.four > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---- Contact / form columns: long emails and addresses never widen the page ---- */
+.contactgrid > *, .formgrid > *, .split > *, .foot > * { min-width: 0; }
+.contactgrid a, .foot a, .topbar a { overflow-wrap: anywhere; }
+.topbar a { overflow-wrap: normal; }
+.formcard input, .formcard select, .formcard textarea { max-width: 100%; }
+
+/* ---- Auth pages: panel and form card always the same height ---- */
+.authgrid { align-items: stretch; }
+.authside { display: flex; flex-direction: column; position: relative; top: 0; }
+.authside-in { flex: 1; }
+.authheader { margin-bottom: 6px; }
+.authsub { margin-top: 0; }
+
+/* ---- Buttons: tidy rows on phones ---- */
+@media (max-width: 560px) {
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions > * { min-width: 0; }
+  .actions .btn { width: 100%; padding: 13px 8px; white-space: normal; text-align: center; font-size: 13.5px; }
+  .actions .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .eyebrow { letter-spacing: 1.2px; font-size: 11.5px; align-items: flex-start; }
+  .eyebrow::before { margin-top: 0.7em; }
+  .trust { gap: 8px 16px; font-size: 13.5px; }
+  .floatstack { right: 12px; bottom: 12px; gap: 10px; }
+  .floatstack .floatwa { width: 52px; height: 52px; }
+  .floatstack .floatcall { width: 44px; height: 44px; }
+  footer { padding-bottom: 96px; }
+  .copy { flex-direction: column; text-align: center; }
+}
+
+/* ---- Large monitors ---- */
+@media (min-width: 1920px) {
+  :root { --container-width: 1480px; }
+  .hero h1, .pagehero h1 { font-size: 66px; }
+  .hero p, .pagehero p:last-child { font-size: 19px; }
+}
+
+/* ---- Short laptop screens: keep the hero inside the first screen ---- */
+@media (min-width: 1101px) and (max-height: 800px) {
+  .hero { padding-top: 40px; }
+  .hero h1 { margin: 10px 0 14px; font-size: clamp(34px, 3.9vw, 52px); }
+  .hero p { font-size: 16px; }
+  .actions { margin-top: 20px; }
+  .trust { margin-top: 18px; }
+  .hero-grid { padding-bottom: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

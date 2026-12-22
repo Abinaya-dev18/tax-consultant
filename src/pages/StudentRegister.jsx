@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import AuthLayout from '../components/AuthLayout.jsx'
 import PasswordField from '../components/PasswordField.jsx'
+import { post } from '../api.js'
 import { courseOptions, studentPortalCourses, studentFeatures } from '../data/site.js'
 
 const empty = {
@@ -19,14 +20,21 @@ export default function StudentRegister() {
     setValues((v) => ({ ...v, [name]: type === 'checkbox' ? checked : value }))
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (values.password !== values.confirm) {
       setStatus({ text: 'Passwords do not match.', error: true })
       return
     }
-    // Connect your registration API here.
-    setStatus({ text: 'Registration service is not connected in this build. No account has been created.', error: false })
+    setStatus({ text: 'Creating your account…', error: false })
+    try {
+      const { confirm, ...rest } = values
+      const { studentId } = await post('/auth/student/register', rest)
+      setStatus({ text: `Registration successful. Your Student ID is ${studentId}. Log in with it, your email or your mobile number.`, error: false })
+      setValues(empty)
+    } catch (err) {
+      setStatus({ text: err.message, error: true })
+    }
   }
 
   return (

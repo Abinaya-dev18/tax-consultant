@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Icon from '../components/Icon.jsx'
 import { site } from '../data/site.js'
+import { post } from '../api.js'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
@@ -14,10 +15,16 @@ export default function Contact() {
     setValues((v) => ({ ...v, [name]: value }))
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    setStatus('Thank you for your enquiry. Our team will contact you shortly.')
-    setValues({ name: '', mobile: '', email: '', subject: '', message: '' })
+    setStatus('Sending…')
+    try {
+      await post('/contact', values)
+      setStatus('Thank you for your enquiry. Our team will contact you shortly.')
+      setValues({ name: '', mobile: '', email: '', subject: '', message: '' })
+    } catch (err) {
+      setStatus(err.message)
+    }
   }
 
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.addressInline)}&output=embed`

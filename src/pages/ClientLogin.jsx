@@ -12,6 +12,7 @@ export default function ClientLogin() {
       items={clientPortalServices}
     >
       <LoginCard
+        role="client"
         title="Client Login"
         subtitle="Access your documents, invoices, payments and more"
         idLabel="Email ID / Registered Mobile Number"

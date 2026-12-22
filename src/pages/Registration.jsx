@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { courseOptions } from '../data/site.js'
+import { postForm, downloadFile } from '../api.js'
 
 export default function Registration() {
   const [regStatus, setRegStatus] = useState('')
@@ -18,10 +19,18 @@ export default function Registration() {
     setRegValues((v) => ({ ...v, [name]: value }))
   }
 
-  function handleRegSubmit(e) {
+  async function handleRegSubmit(e) {
     e.preventDefault()
-    setRegStatus('Thank you for registering. Our team will contact you shortly regarding course enrollment.')
-    setRegValues({ name: '', mobile: '', email: '', course: '', qualification: '', city: '', remarks: '' })
+    const form = e.target
+    setRegStatus('Submitting…')
+    try {
+      const { regNo } = await postForm('/registrations', new FormData(form))
+      setRegStatus(`Thank you for registering. Your registration number is ${regNo}. Our team will contact you shortly regarding course enrollment.`)
+      setRegValues({ name: '', mobile: '', email: '', course: '', qualification: '', city: '', remarks: '' })
+      form.reset()
+    } catch (err) {
+      setRegStatus(err.message)
+    }
   }
 
   function handleCertChange(e) {
@@ -29,9 +38,15 @@ export default function Registration() {
     setCertValues((v) => ({ ...v, [name]: value }))
   }
 
-  function handleCertSubmit(e) {
+  async function handleCertSubmit(e) {
     e.preventDefault()
-    setCertStatus('Certificate integration is not connected in this build. No certificate has been generated or downloaded.')
+    setCertStatus('Checking…')
+    try {
+      await downloadFile('/certificates/download', certValues, 'certificate.pdf')
+      setCertStatus('Your certificate has been downloaded.')
+    } catch (err) {
+      setCertStatus(err.message)
+    }
   }
 
   return (
@@ -79,7 +94,7 @@ export default function Registration() {
               </label>
               <label>
                 Upload Photo – Optional
-                <input type="file" accept="image/*" />
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" />
               </label>
               <label>
                 Additional Remarks
@@ -122,8 +137,7 @@ export default function Registration() {
               <div className="status">{certStatus}</div>
             </form>
             <p className="small">
-              Certificate database/file integration is not available in this build, so
-              this interface does not claim that a certificate was generated or downloaded.
+              Use the registration number and mobile number from your course registration.
             </p>
           </Reveal>
         </div>

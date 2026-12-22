@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import AuthLayout from '../components/AuthLayout.jsx'
 import PasswordField from '../components/PasswordField.jsx'
+import { post } from '../api.js'
 import { entityTypes, clientServiceOptions, clientPortalServices, clientBenefits } from '../data/site.js'
 
 const empty = {
@@ -26,14 +27,22 @@ export default function ClientRegister() {
     setServices((list) => (list.includes(s) ? list.filter((x) => x !== s) : [...list, s]))
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (values.password !== values.confirm) {
       setStatus({ text: 'Passwords do not match.', error: true })
       return
     }
-    // Connect your registration API here (values + services).
-    setStatus({ text: 'Registration service is not connected in this build. No account has been created.', error: false })
+    setStatus({ text: 'Creating your account…', error: false })
+    try {
+      const { confirm, ...rest } = values
+      await post('/auth/client/register', { ...rest, services })
+      setStatus({ text: 'Registration successful. You can now log in with your email or mobile number.', error: false })
+      setValues(empty)
+      setServices([])
+    } catch (err) {
+      setStatus({ text: err.message, error: true })
+    }
   }
 
   return (

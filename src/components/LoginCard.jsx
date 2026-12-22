@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Icon from './Icon.jsx'
 import PasswordField from './PasswordField.jsx'
+import { post, saveSession } from '../api.js'
 
-export default function LoginCard({ title, subtitle, idLabel, registerTo, registerTitle, registerText, tilesTitle, tiles }) {
-  const [values, setValues] = useState({ id: '', password: '', remember: false })
+export default function LoginCard({ role, title, subtitle, idLabel, registerTo, registerTitle, registerText, tilesTitle, tiles }) {
+  const [values, setValues] = useState({ id: '', password: '' })
   const [status, setStatus] = useState('')
 
   function handleChange(e) {
@@ -13,20 +14,22 @@ export default function LoginCard({ title, subtitle, idLabel, registerTo, regist
     setValues((v) => ({ ...v, [name]: type === 'checkbox' ? checked : value }))
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    // Connect your authentication API here.
-    setStatus('Login service is not connected in this build. No account has been verified.')
+    setStatus('Signing in…')
+    try {
+      const { token, user, expiresAt } = await post(`/auth/${role}/login`, values)
+      saveSession(token, user, expiresAt)
+      setStatus(`Login successful. Welcome, ${user.name}.`)
+    } catch (err) {
+      setStatus(err.message)
+    }
   }
 
   return (
     <div className="formcard authcard">
-      <div className="authheader">
-  <span className="authicon">
-    <Icon name="user" size={26} />
-  </span>
-  <h2>{title}</h2>
-</div>
+      <span className="authicon"><Icon name="user" size={26} /></span>
+      <h2>{title}</h2>
       <p className="authsub">{subtitle}</p>
 
       <form onSubmit={handleSubmit}>
@@ -42,10 +45,6 @@ export default function LoginCard({ title, subtitle, idLabel, registerTo, regist
           autoComplete="current-password"
         />
         <div className="authrow">
-          <label className="check">
-            <input type="checkbox" name="remember" checked={values.remember} onChange={handleChange} />
-            Remember Me
-          </label>
           <Link to="/contact" className="authlink">Forgot Password?</Link>
         </div>
         <motion.button className="btn primary" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
